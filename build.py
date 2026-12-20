@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 import json, urllib.parse, html
 
-WA = "201096543496"
-PHONE_LOCAL = "01096543496"
-PHONE_INTL = "+201096543496"
+WA = "201211685849"
+PHONE_LOCAL = "0121 168 5849"
+PHONE_INTL = "+201211685849"
 BRAND = "الكشك"
 
 menu = json.load(open("/tmp/ksrc/menu.json", encoding="utf-8"))
@@ -254,6 +254,7 @@ T["ICON_CLOCK"] = ICON_CLOCK
 T["ICON_FLAME"] = ICON_FLAME
 T["TOTAL"] = str(total_items)
 T["PHONE_LOCAL"] = PHONE_LOCAL
+T["PHONE_HTML"] = '<span dir="ltr">%s</span>' % PHONE_LOCAL
 T["PHONE_INTL"] = PHONE_INTL
 
 tmpl = open("/tmp/site/template.html", encoding="utf-8").read()

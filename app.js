@@ -1,5 +1,5 @@
 (function () {
-  var WA = '201096543496';
+  var WA = '201211685849';
   var BRAND = 'الكشك';
 
   function waLink(dish, size, price) {
