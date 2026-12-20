@@ -451,3 +451,6 @@ header,main,footer{position:relative;z-index:1}
 .mobile-menu a{font-size:26px;padding:16px 4px}
 @media (min-width:1001px){.nav{height:132px}}
 @media (max-width:1000px){.nav{padding-block:16px;row-gap:12px}.nav-links{font-size:32px;gap:22px}}
+.nav-links{flex:none}
+.nav-links a{white-space:nowrap}
+@media (min-width:1001px){.nav-links{font-size:28px;gap:18px}.nav-actions{gap:14px}.cart-btn{padding:0 30px}}
