@@ -426,27 +426,13 @@
   window.addEventListener('resize', onScroll);
 
   var cats = document.querySelector('.cats');
-  if (cats && !reduce) {
-    var paused = false, last = 0, dir = -1, stall = 0, resumeT = null;
-    function pause() { paused = true; if (resumeT) clearTimeout(resumeT); }
-    function resume() { if (resumeT) clearTimeout(resumeT); resumeT = setTimeout(function () { paused = false; }, 2600); }
-    cats.addEventListener('pointerenter', pause);
-    cats.addEventListener('pointerleave', resume);
-    cats.addEventListener('touchstart', pause, { passive: true });
-    cats.addEventListener('touchend', resume);
-    cats.addEventListener('focusin', pause);
-    cats.addEventListener('focusout', resume);
-    function tick(t) {
-      var max = cats.scrollWidth - cats.clientWidth;
-      if (!paused && last && max > 8) {
-        var dt = Math.min(64, t - last);
-        var before = cats.scrollLeft;
-        cats.scrollBy(dir * dt * 0.016, 0);
-        if (Math.abs(cats.scrollLeft - before) < 0.01) { stall++; if (stall > 2) { dir = -dir; stall = 0; } } else { stall = 0; }
-      }
-      last = t;
-      requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
+  if (cats) {
+    /* the category strip is a user-driven card slider now: no auto-drift
+       (it dragged the cards away from the reader), and it always opens on
+       the first card — RTL start is scrollLeft 0 */
+    var resetCats = function () { try { cats.scrollLeft = 0; } catch (e) {} };
+    resetCats();
+    window.addEventListener('pageshow', resetCats);
+    window.addEventListener('load', resetCats);
   }
 })();
