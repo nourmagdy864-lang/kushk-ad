@@ -109,6 +109,60 @@
   try { cart = JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch (e) { cart = []; }
   if (!Array.isArray(cart)) cart = [];
 
+  /* ---- checkout details (name / phone / delivery-or-pickup / notes) ---- */
+  var CHK = 'kushk_checkout_v1';
+  var checkEl = document.getElementById('cartCheck');
+  var nameEl = document.getElementById('ccName');
+  var phoneEl = document.getElementById('ccPhone');
+  var addrEl = document.getElementById('ccAddr');
+  var addrWrap = document.getElementById('ccAddrWrap');
+  var notesEl = document.getElementById('ccNotes');
+  var errEl = document.getElementById('ccErr');
+  var switchEl = document.getElementById('ccSwitch');
+  var form = { name: '', phone: '', mode: 'delivery', addr: '', notes: '' };
+  try {
+    var saved = JSON.parse(localStorage.getItem(CHK) || '{}');
+    if (saved && typeof saved === 'object') {
+      form.name = String(saved.name || '');
+      form.phone = String(saved.phone || '');
+      form.mode = saved.mode === 'pickup' ? 'pickup' : 'delivery';
+      form.addr = String(saved.addr || '');
+      form.notes = String(saved.notes || '');
+    }
+  } catch (e) {}
+  function saveForm() { try { localStorage.setItem(CHK, JSON.stringify(form)); } catch (e) {} }
+  function syncForm() {
+    if (nameEl) nameEl.value = form.name;
+    if (phoneEl) phoneEl.value = form.phone;
+    if (addrEl) addrEl.value = form.addr;
+    if (notesEl) notesEl.value = form.notes;
+    if (addrWrap) addrWrap.hidden = form.mode !== 'delivery';
+    if (switchEl) [].slice.call(switchEl.querySelectorAll('[data-mode]')).forEach(function (b) {
+      var on = b.getAttribute('data-mode') === form.mode;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  function showErr(msg, field) {
+    if (nameEl) nameEl.parentNode.classList.remove('bad');
+    if (phoneEl) phoneEl.parentNode.classList.remove('bad');
+    if (addrEl) addrEl.parentNode.classList.remove('bad');
+    if (errEl) {
+      if (msg) { errEl.textContent = msg; errEl.hidden = false; } else { errEl.textContent = ''; errEl.hidden = true; }
+    }
+    if (msg && field && field.parentNode) field.parentNode.classList.add('bad');
+  }
+  function phoneOk(v) {
+    var d = String(v || '').replace(/[\s\u00a0\-()]/g, '');
+    return /^01\d{9}$/.test(d);
+  }
+  function missing() {
+    if (!form.name.trim()) return { msg: 'اكتب الاسم الأول عشان نعرف الطلب لمين', field: nameEl };
+    if (!phoneOk(form.phone)) return { msg: 'اكتب رقم تليفون صح — 11 رقم يبدأ بـ 01 — عشان المطعم يتواصل معاك', field: phoneEl };
+    if (form.mode === 'delivery' && !form.addr.trim()) return { msg: 'اكتب العنوان بالتفصيل عشان التوصيل يوصل', field: addrEl };
+    return null;
+  }
+
   function esc(v) {
     return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -122,15 +176,33 @@
   function save() { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) {} }
 
   function waMessage() {
-    var out = ['أهلاً الكشك 👋', 'عايز أطلب:'];
+    var t = totals();
+    var out = ['طلب جديد من موقع الكشك', ''];
+    out.push('الاسم: ' + (form.name.trim() || '—'));
+    out.push('التليفون: ' + form.phone.trim());
+    if (form.mode === 'pickup') {
+      out.push('الاستلام: استلام من الفرع');
+    } else {
+      out.push('الاستلام: توصيل');
+      out.push('العنوان: ' + (form.addr.trim() || '—'));
+    }
+    if (form.notes.trim()) out.push('ملاحظات: ' + form.notes.trim().replace(/\s*\n\s*/g, ' — '));
+    out.push('', 'الأصناف:');
     cart.forEach(function (l) {
       var line = '• ' + l.name + (l.size ? ' — ' + l.size : '') + ' ×' + l.qty + ' — ' + l.price + ' ج.م';
       if (l.qty > 1) line += ' = ' + (l.price * l.qty) + ' ج.م';
       out.push(line);
     });
-    out.push('الإجمالي: ' + totals().sum + ' ج.م');
-    out.push('(من الموقع)');
+    out.push('', 'الإجمالي: ' + t.sum + ' ج.م');
     return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(out.join('\n'));
+  }
+
+  function updateSend() {
+    var has = cart.length > 0;
+    sendEl.setAttribute('href', waMessage());
+    sendEl.classList.toggle('is-empty', !has);
+    sendEl.setAttribute('aria-disabled', has ? 'false' : 'true');
+    if (checkEl) checkEl.hidden = !has;
   }
 
   function render() {
@@ -159,8 +231,7 @@
       }).join('');
     }
     totalEl.textContent = t.sum + ' ج.م';
-    sendEl.setAttribute('href', waMessage());
-    sendEl.classList.toggle('is-empty', !cart.length);
+    updateSend();
     if (clearEl) clearEl.hidden = !cart.length;
   }
 
@@ -191,6 +262,8 @@
   }
   function open() {
     harden();
+    syncForm();
+    updateSend();
     drawer.classList.add('open');
     if (backdrop) backdrop.classList.add('open');
     document.documentElement.classList.add('cart-open');
@@ -282,6 +355,53 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && drawer.classList.contains('open')) close();
   });
+
+  /* ---- checkout wiring ---- */
+  [[nameEl, 'name'], [phoneEl, 'phone'], [addrEl, 'addr'], [notesEl, 'notes']].forEach(function (pair) {
+    var el = pair[0];
+    if (!el) return;
+    el.addEventListener('input', function () {
+      form[pair[1]] = el.value;
+      saveForm();
+      if (errEl && !errEl.hidden) showErr(null);
+      updateSend();
+    });
+    el.addEventListener('focus', function () {
+      setTimeout(function () {
+        if (el.scrollIntoView) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      }, 320);
+    });
+  });
+  if (switchEl) {
+    switchEl.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-mode]');
+      if (!b) return;
+      e.preventDefault();
+      form.mode = b.getAttribute('data-mode') === 'pickup' ? 'pickup' : 'delivery';
+      saveForm();
+      syncForm();
+      showErr(null);
+      updateSend();
+    });
+  }
+  if (sendEl) {
+    sendEl.addEventListener('click', function (e) {
+      if (!cart.length) { e.preventDefault(); return; }
+      var m = missing();
+      if (m) {
+        e.preventDefault();
+        showErr(m.msg, m.field);
+        if (m.field) {
+          m.field.focus();
+          if (m.field.scrollIntoView) m.field.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        }
+        return;
+      }
+      showErr(null);
+      sendEl.setAttribute('href', waMessage());
+    });
+  }
+  syncForm();
 
   render();
   drawer.setAttribute('aria-hidden', 'true');
