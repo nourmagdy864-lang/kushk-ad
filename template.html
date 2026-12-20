@@ -48,7 +48,7 @@
       <a href="#reviews">آراء العملاء</a>
     </nav>
     <div class="nav-actions">
-      <button class="cart-btn" type="button" data-open-cart aria-haspopup="dialog" aria-controls="cart" style="background:#8C2740;color:#fff;display:inline-flex;align-items:center;gap:12px;padding:0 30px;min-height:84px;border:0;border-radius:999px;font-family:inherit;font-size:26px;font-weight:800;cursor:pointer;position:relative">
+      <button class="cart-btn" type="button" data-open-cart aria-haspopup="dialog" aria-controls="cart" style="background:#8C2740;color:#fff;display:inline-flex;align-items:center;gap:16px;padding:0 36px;min-height:108px;border:0;border-radius:999px;font-family:inherit;font-size:34px;font-weight:800;cursor:pointer;position:relative">
         {{ICON_CART}} <span class="cart-btn-label">السلة</span> <span class="cart-count" data-cart-count hidden>0</span>
       </button>
       <a class="btn btn-primary btn-sm nav-wa" href="{{WA_MENU}}" target="_blank" rel="noopener" aria-label="اطلب على واتساب">{{ICON_WA}}</a>
@@ -254,7 +254,36 @@
     <h3>سلة الطلب</h3>
     <button class="cart-close" id="cartClose" type="button" aria-label="اقفل السلة">{{ICON_CLOSE}}</button>
   </div>
-  <div class="cart-lines" id="cartLines"></div>
+  <div class="cart-scroll">
+    <div class="cart-lines" id="cartLines"></div>
+    <div class="cart-check" id="cartCheck" hidden>
+      <p class="cc-title">بيانات الطلب</p>
+      <div class="cc-field">
+        <label for="ccName">الاسم <em>*</em></label>
+        <input id="ccName" name="name" type="text" autocomplete="name" placeholder="اسمك">
+      </div>
+      <div class="cc-field">
+        <label for="ccPhone">التليفون</label>
+        <input id="ccPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" dir="ltr">
+      </div>
+      <div class="cc-field">
+        <span class="cc-label">الاستلام</span>
+        <div class="cc-switch" id="ccSwitch" role="group" aria-label="طريقة الاستلام">
+          <button type="button" class="cc-opt on" data-mode="delivery" aria-pressed="true">توصيل</button>
+          <button type="button" class="cc-opt" data-mode="pickup" aria-pressed="false">استلام من الفرع</button>
+        </div>
+      </div>
+      <div class="cc-field" id="ccAddrWrap">
+        <label for="ccAddr">العنوان <em>*</em></label>
+        <input id="ccAddr" name="address" type="text" autocomplete="street-address" placeholder="الشارع، رقم العمارة، الدور، علامة مميزة">
+      </div>
+      <div class="cc-field">
+        <label for="ccNotes">ملاحظات <i>(اختياري)</i></label>
+        <textarea id="ccNotes" name="notes" rows="2" placeholder="أي تفاصيل تحب تضيفها"></textarea>
+      </div>
+      <p class="cc-err" id="ccErr" hidden></p>
+    </div>
+  </div>
   <div class="cart-foot">
     <div class="cart-total"><span>الإجمالي</span><b id="cartTotal">0 ج.م</b></div>
     <a class="btn btn-primary" id="cartSend" href="#" target="_blank" rel="noopener">{{ICON_WA}} ابعت الطلب على واتساب</a>
