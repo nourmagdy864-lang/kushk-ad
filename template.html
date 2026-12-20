@@ -48,7 +48,10 @@
       <a href="#reviews">آراء العملاء</a>
     </nav>
     <div class="nav-actions">
-      <a class="btn btn-primary btn-sm" href="{{WA_MENU}}" target="_blank" rel="noopener">{{ICON_WA}} اطلب واتساب</a>
+      <button class="cart-btn" type="button" data-open-cart aria-haspopup="dialog" aria-controls="cart">
+        {{ICON_CART}} <span class="cart-btn-label">السلة</span> <span class="cart-count" data-cart-count hidden>0</span>
+      </button>
+      <a class="btn btn-primary btn-sm nav-wa" href="{{WA_MENU}}" target="_blank" rel="noopener" aria-label="اطلب على واتساب">{{ICON_WA}}</a>
       <button class="nav-toggle" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="mobile-menu"><span></span></button>
     </div>
   </div>
@@ -69,7 +72,7 @@
         <h1 class="display">طعم <span class="accent">بيكمل</span> مزاجك</h1>
         <p class="lede">حواوشي بلدي، برجر فراخ كرسبي، وسماش بيف — يتعمل على الطلب ويوصلك سخن. اطلب على واتساب في دقيقة.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" id="hero-cta" href="{{HERO_WA}}" target="_blank" rel="noopener">{{ICON_WA}} اطلب على واتساب</a>
+          <button class="btn btn-primary" type="button" data-open-cart>{{ICON_CART}} اطلب دلوقتي</button>
           <a class="btn btn-ghost" href="#menu">شوف المنيو {{ICON_ARROW}}</a>
         </div>
         <ul class="trust">
@@ -170,7 +173,7 @@
         <div>
           <span class="eyebrow">المنيو</span>
           <h2 class="h2">المنيو كامل بالأسعار</h2>
-          <p class="section-sub">اختار الحجم ودوس اطلب — الرسالة بتوصلنا على واتساب بالصنف والسعر.</p>
+          <p class="section-sub">اختار الحجم ودوس + تجمّع طلبك — وبعدين ابعته مرة واحدة على واتساب بالصنف والسعر.</p>
         </div>
       </div>
       {{GROUPS}}
@@ -185,7 +188,7 @@
         <div class="cta-inner">
           <span class="eyebrow">اطلب دلوقتي</span>
           <h2>جعان؟ ابعتلنا على واتساب</h2>
-          <p>اكتب طلبك أو دوس اطلب جنب أي صنف — بنرد عليك ونأكدلك التوصيل.</p>
+          <p>دوس + جنب أي صنف، راجع السلة، وابعت الطلب كله في رسالة واتساب واحدة — بنرد عليك ونأكدلك التوصيل.</p>
           <div class="cta-meta">
             <span>{{ICON_PHONE}} {{PHONE_HTML}}</span>
             <span>يومياً 12:00 ظهراً — 3:00 صباحاً</span>
@@ -241,9 +244,24 @@
 </footer>
 
 <div class="orderbar">
-  <a class="btn btn-primary" href="{{WA_MENU}}" target="_blank" rel="noopener">{{ICON_WA}} اطلب على واتساب</a>
+  <button class="btn btn-primary" type="button" data-open-cart>{{ICON_CART}} اطلب دلوقتي <span class="cart-count" data-cart-count hidden>0</span></button>
   <a class="btn btn-ghost" href="tel:{{CALL_INTL}}" aria-label="اتصل بينا">{{ICON_PHONE}}</a>
 </div>
+
+<div class="cart-backdrop" id="cartBackdrop"></div>
+<aside class="cart" id="cart" role="dialog" aria-modal="true" aria-label="سلة الطلب">
+  <div class="cart-head">
+    <h3>سلة الطلب</h3>
+    <button class="cart-close" id="cartClose" type="button" aria-label="اقفل السلة">{{ICON_CLOSE}}</button>
+  </div>
+  <div class="cart-lines" id="cartLines"></div>
+  <div class="cart-foot">
+    <div class="cart-total"><span>الإجمالي</span><b id="cartTotal">0 ج.م</b></div>
+    <a class="btn btn-primary" id="cartSend" href="#" target="_blank" rel="noopener">{{ICON_WA}} ابعت الطلب على واتساب</a>
+    <button class="cart-clear" id="cartClear" type="button">فضّي السلة</button>
+  </div>
+</aside>
+<div class="cart-toast" id="cartToast" role="status" aria-live="polite"></div>
 
 <script src="app.js" defer></script>
 </body>
