@@ -164,18 +164,48 @@
     if (clearEl) clearEl.hidden = !cart.length;
   }
 
+  function harden() {
+    /* inline fallbacks: the drawer must be a full-screen overlay even if a
+       stale cached stylesheet never applied the .cart rules */
+    var wide = !!(window.matchMedia && window.matchMedia('(min-width:1001px)').matches);
+    drawer.style.position = 'fixed';
+    drawer.style.top = '0';
+    drawer.style.bottom = '0';
+    drawer.style.left = '0';
+    drawer.style.right = wide ? '' : '0';
+    drawer.style.width = wide ? '' : '100%';
+    drawer.style.height = wide ? '' : '100%';
+    drawer.style.zIndex = '95';
+    drawer.style.display = 'flex';
+    drawer.style.flexDirection = 'column';
+    drawer.style.background = '#0E0B0A';
+    if (backdrop) {
+      backdrop.style.position = 'fixed';
+      backdrop.style.top = '0';
+      backdrop.style.right = '0';
+      backdrop.style.bottom = '0';
+      backdrop.style.left = '0';
+      backdrop.style.zIndex = '90';
+      backdrop.style.background = 'rgba(4,3,3,.66)';
+    }
+  }
   function open() {
+    harden();
     drawer.classList.add('open');
-    backdrop.classList.add('open');
+    if (backdrop) backdrop.classList.add('open');
     document.documentElement.classList.add('cart-open');
     drawer.removeAttribute('aria-hidden');
+    drawer.setAttribute('aria-hidden', 'false');
     if (closeEl) closeEl.focus();
   }
   function close() {
     drawer.classList.remove('open');
-    backdrop.classList.remove('open');
+    if (backdrop) backdrop.classList.remove('open');
     document.documentElement.classList.remove('cart-open');
     drawer.setAttribute('aria-hidden', 'true');
+    setTimeout(function () {
+      if (!drawer.classList.contains('open')) { drawer.style.display = ''; drawer.style.visibility = ''; drawer.style.opacity = ''; }
+    }, 340);
   }
 
   var toastT = null;
@@ -236,6 +266,19 @@
     if (e.target.closest('#cartClear')) { cart = []; save(); render(); return; }
   });
 
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && drawer.classList.contains('open')) close();
+  });
+
+  /* direct bindings so a tap always opens the cart, whatever happens to the
+     document-level delegate */
+  [].slice.call(document.querySelectorAll('[data-open-cart]')).forEach(function (btn) {
+    btn.addEventListener('click', function (e) { e.preventDefault(); open(); });
+    btn.addEventListener('touchend', function (e) { e.preventDefault(); open(); });
+  });
+  if (closeEl) closeEl.addEventListener('click', function (e) { e.preventDefault(); close(); });
+  if (backdrop) backdrop.addEventListener('click', function (e) { e.preventDefault(); close(); });
+  if (clearEl) clearEl.addEventListener('click', function (e) { e.preventDefault(); cart = []; save(); render(); });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && drawer.classList.contains('open')) close();
   });
