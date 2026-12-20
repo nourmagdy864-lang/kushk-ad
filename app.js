@@ -63,7 +63,7 @@
     var priceEl = item.querySelector('.item-buy .price');
     if (priceEl) priceEl.innerHTML = s.p + ' <small>ج.م</small>';
     var buy = item.querySelector('.item-buy .add');
-    if (buy) buy.setAttribute('href', waLink(item.getAttribute('data-item'), s.l, s.p));
+    if (buy) buy.setAttribute('data-price', s.p);
   });
 
   /* category chips: active state while scrolling the menu */
@@ -89,6 +89,159 @@
   }
 
 
+})();
+
+/* ---------- cart ---------- */
+(function () {
+  var WA = '201211685849';
+  var KEY = 'kushk_cart_v1';
+  var drawer = document.getElementById('cart');
+  if (!drawer) return;
+  var backdrop = document.getElementById('cartBackdrop');
+  var linesEl = document.getElementById('cartLines');
+  var totalEl = document.getElementById('cartTotal');
+  var sendEl = document.getElementById('cartSend');
+  var toastEl = document.getElementById('cartToast');
+  var clearEl = document.getElementById('cartClear');
+  var closeEl = document.getElementById('cartClose');
+  var counts = [].slice.call(document.querySelectorAll('[data-cart-count]'));
+  var cart = [];
+  try { cart = JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch (e) { cart = []; }
+  if (!Array.isArray(cart)) cart = [];
+
+  function esc(v) {
+    return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function totals() {
+    var q = 0, sum = 0;
+    cart.forEach(function (l) { q += l.qty; sum += l.qty * l.price; });
+    return { qty: q, sum: sum };
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch (e) {} }
+
+  function waMessage() {
+    var out = ['أهلاً الكشك 👋', 'عايز أطلب:'];
+    cart.forEach(function (l) {
+      var line = '• ' + l.name + (l.size ? ' — ' + l.size : '') + ' ×' + l.qty + ' — ' + l.price + ' ج.م';
+      if (l.qty > 1) line += ' = ' + (l.price * l.qty) + ' ج.م';
+      out.push(line);
+    });
+    out.push('الإجمالي: ' + totals().sum + ' ج.م');
+    out.push('(من الموقع)');
+    return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(out.join('\n'));
+  }
+
+  function render() {
+    var t = totals();
+    counts.forEach(function (c) { c.textContent = t.qty; c.hidden = t.qty === 0; });
+    if (!cart.length) {
+      linesEl.innerHTML = '<p class="cart-empty">السلة فاضية — اختار من المنيو ودوس على +</p>';
+    } else {
+      linesEl.innerHTML = cart.map(function (l, i) {
+        return '<div class="cart-line">' +
+          '<div class="cart-line-main">' +
+            '<p class="cart-line-name">' + esc(l.name) + '</p>' +
+            (l.size ? '<p class="cart-line-size">' + esc(l.size) + '</p>' : '') +
+            '<div class="cart-qty">' +
+              '<button type="button" data-qty="-1" data-i="' + i + '" aria-label="قلل الكمية">−</button>' +
+              '<span>' + l.qty + '</span>' +
+              '<button type="button" data-qty="1" data-i="' + i + '" aria-label="زود الكمية">+</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="cart-line-right">' +
+            '<span class="cart-line-price">' + (l.price * l.qty) + ' ج.م</span>' +
+            (l.qty > 1 ? '<span class="cart-line-unit">' + l.price + ' ج.م للواحد</span>' : '') +
+            '<button type="button" class="cart-remove" data-rm="' + i + '">شيل</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+    totalEl.textContent = t.sum + ' ج.م';
+    sendEl.setAttribute('href', waMessage());
+    sendEl.classList.toggle('is-empty', !cart.length);
+    if (clearEl) clearEl.hidden = !cart.length;
+  }
+
+  function open() {
+    drawer.classList.add('open');
+    backdrop.classList.add('open');
+    document.documentElement.classList.add('cart-open');
+    drawer.removeAttribute('aria-hidden');
+    if (closeEl) closeEl.focus();
+  }
+  function close() {
+    drawer.classList.remove('open');
+    backdrop.classList.remove('open');
+    document.documentElement.classList.remove('cart-open');
+    drawer.setAttribute('aria-hidden', 'true');
+  }
+
+  var toastT = null;
+  function toast(text) {
+    if (!toastEl) return;
+    toastEl.textContent = text;
+    toastEl.classList.add('show');
+    if (toastT) clearTimeout(toastT);
+    toastT = setTimeout(function () { toastEl.classList.remove('show'); }, 1800);
+  }
+
+  function add(name, size, price) {
+    var k = name + '|' + (size || '');
+    var found = null;
+    cart.forEach(function (l) { if (l.name + '|' + (l.size || '') === k) found = l; });
+    if (found) found.qty += 1;
+    else cart.push({ name: name, size: size || '', price: price, qty: 1 });
+    save(); render();
+    counts.forEach(function (c) {
+      var btn = c.closest('.cart-btn');
+      if (btn) { btn.classList.remove('bump'); void btn.offsetWidth; btn.classList.add('bump'); }
+    });
+    toast('تمت إضافة ' + name + (size ? ' — ' + size : '') + ' للسلة');
+  }
+
+  document.addEventListener('click', function (e) {
+    var addBtn = e.target.closest('[data-add]');
+    if (addBtn) {
+      e.preventDefault();
+      var name = addBtn.getAttribute('data-name') || '';
+      var price = parseInt(addBtn.getAttribute('data-price'), 10) || 0;
+      var size = '';
+      var row = addBtn.closest('.item');
+      if (row) {
+        var sizes = [];
+        try { sizes = JSON.parse(row.getAttribute('data-sizes') || '[]'); } catch (err) {}
+        var on = row.querySelector('.size.on');
+        var idx = on ? parseInt(on.getAttribute('data-i'), 10) : -1;
+        if (sizes[idx]) { size = sizes[idx].l; price = sizes[idx].p; }
+      }
+      add(name, size, price);
+      return;
+    }
+    if (e.target.closest('[data-open-cart]')) { e.preventDefault(); open(); return; }
+    var q = e.target.closest('[data-qty]');
+    if (q) {
+      var i = parseInt(q.getAttribute('data-i'), 10);
+      var line = cart[i];
+      if (!line) return;
+      line.qty += parseInt(q.getAttribute('data-qty'), 10);
+      if (line.qty < 1) cart.splice(i, 1);
+      save(); render();
+      return;
+    }
+    var rm = e.target.closest('[data-rm]');
+    if (rm) { cart.splice(parseInt(rm.getAttribute('data-rm'), 10), 1); save(); render(); return; }
+    if (e.target === backdrop || e.target.closest('#cartClose')) { close(); return; }
+    if (e.target.closest('#cartClear')) { cart = []; save(); render(); return; }
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && drawer.classList.contains('open')) close();
+  });
+
+  render();
+  drawer.setAttribute('aria-hidden', 'true');
 })();
 
 /* ---------- motion: progress bar, hero parallax, category drift ---------- */

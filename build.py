@@ -60,6 +60,10 @@ ICON_PHONE = ('<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="current
               '.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.1a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>')
 ICON_PLUS = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" '
              'aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>')
+ICON_CART = ('<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+             '<path d="M4 6h2l2.2 10.2h9.6L20 8H7"/><circle cx="10" cy="19" r="1.5"/><circle cx="17.5" cy="19" r="1.5"/></svg>')
+ICON_CLOSE = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">'
+              '<path d="M6 6l12 12M18 6L6 18"/></svg>')
 ICON_ARROW = ('<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
               'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>')
 
@@ -98,10 +102,10 @@ for name, price, img, desc, pill in POPULAR:
             <p class="dish-desc">%s</p>
             <div class="dish-foot">
               <span class="price">%d <small>ج.م</small></span>
-              <a class="add" href="%s" target="_blank" rel="noopener" aria-label="اطلب %s على واتساب">%s</a>
+              <button class="add" type="button" data-add data-name="%s" data-price="%d" aria-label="ضيف %s للسلة">%s</button>
             </div>
           </div>
-        </article>""" % (esc(pill), img, esc(name), esc(name), esc(desc), price, wa(name, "", price), esc(name), ICON_PLUS))
+        </article>""" % (esc(pill), img, esc(name), esc(name), esc(desc), price, esc(name), price, esc(name), ICON_PLUS))
 
 meal_rows = []
 for m in [x for x in menu if x["category"] == "meals"]:
@@ -113,9 +117,9 @@ for m in [x for x in menu if x["category"] == "meals"]:
             </div>
             <div class="meal-buy">
               <span class="price">%d <small>ج.م</small></span>
-              <a class="buy" href="%s" target="_blank" rel="noopener">اطلب</a>
+              <button class="buy" type="button" data-add data-name="%s" data-price="%d">أضف للسلة</button>
             </div>
-          </div>""" % (esc(m["name"]), esc(m["description"]), m["price"], wa(m["name"], "", m["price"])))
+          </div>""" % (esc(m["name"]), esc(m["description"]), m["price"], esc(m["name"]), m["price"]))
 
 tabs, groups = [], []
 for key, label in CATS:
@@ -147,11 +151,11 @@ for key, label in CATS:
               </div>
               <div class="item-buy">
                 <span class="price">%d <small>ج.م</small></span>
-                <a class="add" href="%s" target="_blank" rel="noopener" aria-label="اطلب %s على واتساب">%s</a>
+                <button class="add" type="button" data-add data-name="%s" data-price="%d" aria-label="ضيف %s للسلة">%s</button>
               </div>
             </div>""" % (esc(it["name"]), esc(json.dumps([{"l": a, "p": b} for a, b in sizes], ensure_ascii=False)),
                           esc(it["name"]), tag, esc(it["description"]), size_html, price,
-                          wa(it["name"], size_label, price), esc(it["name"]), ICON_PLUS))
+                          esc(it["name"]), price, esc(it["name"]), ICON_PLUS))
     groups.append("""
         <div class="menu-group reveal" id="sec-%s">
           <div class="menu-group-head"><h3>%s</h3><span>%d صنف</span></div>
@@ -177,10 +181,10 @@ for name, price, img, desc, badge in COMBOS:
             <p>%s</p>
             <div class="combo-foot">
               <span class="price">%d <small>ج.م</small></span>
-              <a class="buy" href="%s" target="_blank" rel="noopener">اطلب</a>
+              <button class="buy" type="button" data-add data-name="%s" data-price="%d">أضف للسلة</button>
             </div>
           </div>
-        </article>""" % (esc(badge), img, esc(name), esc(name), esc(desc), price, wa(name, "", price)))
+        </article>""" % (esc(badge), img, esc(name), esc(name), esc(desc), price, esc(name), price))
 
 REVIEWS = [
     ("الحواوشي طالع سخن ومقرمش، والطلب وصل أسرع من المتوقع.", "ع"),
@@ -242,6 +246,8 @@ T["HERO_WA"] = hero_wa
 T["ICON_WA"] = ICON_WA
 T["ICON_PHONE"] = ICON_PHONE
 T["ICON_ARROW"] = ICON_ARROW
+T["ICON_CART"] = ICON_CART
+T["ICON_CLOSE"] = ICON_CLOSE
 T["POP"] = "".join(pop_cards)
 T["MEALS"] = "".join(meal_rows)
 T["CATS"] = cats_html
