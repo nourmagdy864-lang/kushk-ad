@@ -1,0 +1,588 @@
+[
+ {
+  "id": "h-1",
+  "name": "حواوشي لحمة ساده",
+  "category": "hawaoshi",
+  "description": "لحمة مفرومة طازجة بتوابل الكشك الأصلية في عيش بلدي مقرمش",
+  "price": 75,
+  "sizes": [],
+  "popular": true
+ },
+ {
+  "id": "h-2",
+  "name": "حواوشي لحمة دبل",
+  "category": "hawaoshi",
+  "description": "دبل لحمة مفرومة طازجة لمتعة مضاعفة في عيش بلدي",
+  "price": 90,
+  "sizes": [],
+  "popular": false
+ },
+ {
+  "id": "h-3",
+  "name": "حواوشي لحمة شيدر",
+  "category": "hawaoshi",
+  "description": "لحمة مفرومة مع طبقة غنية من جبنة الشيدر السائحة",
+  "price": 90,
+  "sizes": [],
+  "popular": false
+ },
+ {
+  "id": "h-4",
+  "name": "حواوشي لحمة موتزاريلا",
+  "category": "hawaoshi",
+  "description": "لحمة طازجة مغطاة بجبنة الموتزاريلا المطاطية السائحة",
+  "price": 90,
+  "sizes": [],
+  "popular": true
+ },
+ {
+  "id": "h-5",
+  "name": "حواوشي لحمة بيج تيستي",
+  "category": "hawaoshi",
+  "description": "مع صوص بيج تيستي المميز الخاص بالمطعم واللحم الطازج",
+  "price": 90,
+  "sizes": [],
+  "popular": false
+ },
+ {
+  "id": "h-6",
+  "name": "حواوشي بسطرمة شيدر",
+  "category": "hawaoshi",
+  "description": "بسطرمة أصلية مع جبنة شيدر غنية ومحمرة",
+  "price": 125,
+  "sizes": [],
+  "popular": false
+ },
+ {
+  "id": "h-7",
+  "name": "حواوشي لحمة رومي موتزاريلا",
+  "category": "hawaoshi",
+  "description": "مزيج فاخر من اللحمة والجبنة الرومي والموتزاريلا",
+  "price": 120,
+  "sizes": [],
+  "popular": false
+ },
+ {
+  "id": "h-8",
+  "name": "حواوشي سلامي موتزاريلا",
+  "category": "hawaoshi",
+  "description": "سلامي مدخن مع جبنة موتزاريلا سايحة",
+  "price": 125,
+  "sizes": [],
+  "popular": false
+ },
+ {
+  "id": "h-9",
+  "name": "حواوشي ميكس لحوم",
+  "category": "hawaoshi",
+  "description": "تشكيلة مميزة من ألذ اللحوم المدخنة والمفرومة والجبن",
+  "price": 130,
+  "sizes": [],
+  "popular": false
+ },
+ {
+  "id": "h-10",
+  "name": "حواوشي سجق ساده",
+  "category": "hawaoshi",
+  "description": "سجق بلدي شرقي بخلطة التوابل الحارة في عيش بلدي",
+  "price": 80,
+  "sizes": [],
+  "popular": false
+ },
+ {
+  "id": "h-11",
+  "name": "حواوشي سجق دبل",
+  "category": "hawaoshi",
+  "description": "دبل سجق بلدي مشوي ومتبل بإتقان",
+  "price": 100,
+  "sizes": [],
+  "popular": false
+ },
+ {
+  "id": "h-12",
+  "name": "حواوشي سجق شيدر",
+  "category": "hawaoshi",
+  "description": "سجق بلدي مع جبنة شيدر مذابة",
+  "price": 95,
+  "sizes": [],
+  "popular": false
+ },
+ {
+  "id": "h-13",
+  "name": "حواوشي سجق موتزاريلا",
+  "category": "hawaoshi",
+  "description": "سجق شرقي مع جبنة موتزاريلا مطاطية",
+  "price": 95,
+  "sizes": [],
+  "popular": false
+ },
+ {
+  "id": "h-14",
+  "name": "حواوشي سجق ماشروم",
+  "category": "hawaoshi",
+  "description": "سجق بلدي مع قطع الماشروم الطازج",
+  "price": 95,
+  "sizes": [],
+  "popular": false
+ },
+ {
+  "id": "h-15",
+  "name": "حواوشي سجق بيج تيستي",
+  "category": "hawaoshi",
+  "description": "سجق مع صوص بيج تيستي المميز",
+  "price": 90,
+  "sizes": [],
+  "popular": false
+ },
+ {
+  "id": "cb-1",
+  "name": "تشيكن كلاسيك",
+  "category": "chicken-burger",
+  "description": "دجاج كرسبي مقرمش مع خس، طماطم، وصوص الكشك الخاص في خبز كيزر طري",
+  "price": 80,
+  "sizes": [
+   [
+    "سينجل",
+    80
+   ],
+   [
+    "دبل",
+    120
+   ]
+  ],
+  "popular": true
+ },
+ {
+  "id": "cb-2",
+  "name": "تشيكن رانش",
+  "category": "chicken-burger",
+  "description": "صدر دجاج مقرمش مع صوص الرانش الغني وجبنة الشيدر",
+  "price": 85,
+  "sizes": [
+   [
+    "سينجل",
+    85
+   ],
+   [
+    "دبل",
+    120
+   ]
+  ],
+  "popular": false
+ },
+ {
+  "id": "cb-3",
+  "name": "تشيكن هالوبينو",
+  "category": "chicken-burger",
+  "description": "دجاج كرسبي مع فلفل هالوبينو حار وصوص صب آيلاند",
+  "price": 90,
+  "sizes": [
+   [
+    "سينجل",
+    90
+   ],
+   [
+    "دبل",
+    130
+   ]
+  ],
+  "popular": false
+ },
+ {
+  "id": "cb-4",
+  "name": "تشيكن سموك",
+  "category": "chicken-burger",
+  "description": "دجاج كرسبي مع صوص باربكيو مدخن وشرائح بيبي بيف مدخن",
+  "price": 115,
+  "sizes": [
+   [
+    "سينجل",
+    115
+   ],
+   [
+    "دبل",
+    145
+   ]
+  ],
+  "popular": false
+ },
+ {
+  "id": "cb-5",
+  "name": "تشيكن ماشروم",
+  "category": "chicken-burger",
+  "description": "دجاج كرسبي مع صوص الماشروم الكريمي الفاخر",
+  "price": 115,
+  "sizes": [
+   [
+    "سينجل",
+    115
+   ],
+   [
+    "دبل",
+    155
+   ]
+  ],
+  "popular": false
+ },
+ {
+  "id": "cb-6",
+  "name": "بيج ستيكس",
+  "category": "chicken-burger",
+  "description": "دجاج كرسبي ضخم مع موتزاريلا استيكس وصوصات خاصة",
+  "price": 130,
+  "sizes": [
+   [
+    "سينجل",
+    130
+   ],
+   [
+    "دبل",
+    170
+   ]
+  ],
+  "popular": false
+ },
+ {
+  "id": "cb-7",
+  "name": "تشيكن زينجر",
+  "category": "chicken-burger",
+  "description": "تتبيلة زينجر الحارة المقرمشة مع خس وصوص حار",
+  "price": 90,
+  "sizes": [
+   [
+    "سينجل",
+    90
+   ],
+   [
+    "دبل",
+    140
+   ]
+  ],
+  "popular": false
+ },
+ {
+  "id": "cb-8",
+  "name": "تشيكن سبيشيال",
+  "category": "chicken-burger",
+  "description": "وصفة الكشك الخاصة للدجاج المقرمش مع الجبن المضاعف",
+  "price": 100,
+  "sizes": [
+   [
+    "سينجل",
+    100
+   ],
+   [
+    "دبل",
+    150
+   ]
+  ],
+  "popular": true
+ },
+ {
+  "id": "sb-1",
+  "name": "سماش",
+  "category": "smash-burger",
+  "description": "لحم بقرى سماش طازج مع جبنة شيدر مذابة وصوص خاص",
+  "price": 90,
+  "sizes": [
+   [
+    "سينجل",
+    90
+   ],
+   [
+    "دبل",
+    130
+   ],
+   [
+    "تربييل",
+    170
+   ]
+  ],
+  "popular": true
+ },
+ {
+  "id": "sb-2",
+  "name": "سماش تيستي",
+  "category": "smash-burger",
+  "description": "لحم سماش مع صوص بيج تيستي وجبنة شيدر غنية",
+  "price": 110,
+  "sizes": [
+   [
+    "سينجل",
+    110
+   ],
+   [
+    "دبل",
+    140
+   ],
+   [
+    "تربييل",
+    175
+   ]
+  ],
+  "popular": false
+ },
+ {
+  "id": "sb-3",
+  "name": "سماش ماشروم",
+  "category": "smash-burger",
+  "description": "لحم سماش مع قطع الماشروم الطازج وصوص الكريمة والجبن",
+  "price": 110,
+  "sizes": [
+   [
+    "سينجل",
+    110
+   ],
+   [
+    "دبل",
+    145
+   ],
+   [
+    "تربييل",
+    185
+   ]
+  ],
+  "popular": false
+ },
+ {
+  "id": "sb-4",
+  "name": "سماش سبيشيال",
+  "category": "smash-burger",
+  "description": "خلطة الكشك الخاصة للحم السماشي مع الإضافات الفاخرة",
+  "price": 115,
+  "sizes": [
+   [
+    "سينجل",
+    115
+   ],
+   [
+    "دبل",
+    160
+   ],
+   [
+    "تربييل",
+    195
+   ]
+  ],
+  "popular": false
+ },
+ {
+  "id": "sb-5",
+  "name": "سماش هالوبينو",
+  "category": "smash-burger",
+  "description": "لحم سماش مع شرائح الهالوبينو الحارة وصوص الجبن الحار",
+  "price": 100,
+  "sizes": [
+   [
+    "سينجل",
+    100
+   ],
+   [
+    "دبل",
+    140
+   ],
+   [
+    "تربييل",
+    180
+   ]
+  ],
+  "popular": false
+ },
+ {
+  "id": "sb-6",
+  "name": "تشيز برجر",
+  "category": "smash-burger",
+  "description": "كلاسيك تشيز برجر بجبنة شيدر مزدوجة ولحم طازج",
+  "price": 105,
+  "sizes": [
+   [
+    "سينجل",
+    105
+   ],
+   [
+    "دبل",
+    145
+   ],
+   [
+    "تربييل",
+    185
+   ]
+  ],
+  "popular": false
+ },
+ {
+  "id": "sb-7",
+  "name": "سماش سموك",
+  "category": "smash-burger",
+  "description": "لحم سماش مع صوص الباربكيو المدخن وجبنة الشيدر",
+  "price": 105,
+  "sizes": [
+   [
+    "سينجل",
+    105
+   ],
+   [
+    "دبل",
+    145
+   ],
+   [
+    "تربييل",
+    185
+   ]
+  ],
+  "popular": false
+ },
+ {
+  "id": "m-1",
+  "name": "وجبه كريسي",
+  "category": "meals",
+  "description": "قطع دجاج كرسبي مقرمشة تقدم مع البطاطس المحمرة والخبز والثومية",
+  "price": 180,
+  "sizes": [],
+  "popular": true
+ },
+ {
+  "id": "m-2",
+  "name": "وجبه دجاج ميكسيكي",
+  "category": "meals",
+  "description": "دجاج ميكسيكي بخلطة البهارات الخاصة مع صوص التورتيلا والبطاطس",
+  "price": 195,
+  "sizes": [],
+  "popular": false
+ },
+ {
+  "id": "m-3",
+  "name": "وجبه شيش طاووق",
+  "category": "meals",
+  "description": "أسياب شيش طاووق مشوية على الفحم مع خضار وبطاطس",
+  "price": 200,
+  "sizes": [],
+  "popular": false
+ },
+ {
+  "id": "m-4",
+  "name": "وجبه كفته",
+  "category": "meals",
+  "description": "أصابع كفته بلدي مشوية بخلطة الكشك السحرية مع أرز أو بطاطس",
+  "price": 220,
+  "sizes": [],
+  "popular": false
+ },
+ {
+  "id": "m-5",
+  "name": "وجبه ميكس جريل",
+  "category": "meals",
+  "description": "تشكيلة فاخرة من المشاوي (كفته، شيش طاووق، وقطع دجاج)",
+  "price": 260,
+  "sizes": [],
+  "popular": false
+ },
+ {
+  "id": "f-1",
+  "name": "فرينش فرايز",
+  "category": "fries",
+  "description": "بطاطس مقرمشة ذهبية اللون",
+  "price": 35,
+  "sizes": [],
+  "popular": false
+ },
+ {
+  "id": "f-2",
+  "name": "تشيز فرايز",
+  "category": "fries",
+  "description": "بطاطس مقرمشة مغطاة بصوص الجبن السائح الغني",
+  "price": 55,
+  "sizes": [],
+  "popular": true
+ },
+ {
+  "id": "f-3",
+  "name": "موسكو فرايز",
+  "category": "fries",
+  "description": "بطاطس مع خلطة صوصات خاصة وإضافات مميزة",
+  "price": 100,
+  "sizes": [],
+  "popular": false
+ },
+ {
+  "id": "f-4",
+  "name": "طوكيو فرايز",
+  "category": "fries",
+  "description": "بطاطس بطابع آسيوي مع صوصات سبايسي ومايونيز ياباني",
+  "price": 110,
+  "sizes": [],
+  "popular": false
+ },
+ {
+  "id": "f-5",
+  "name": "سموك فرايز",
+  "category": "fries",
+  "description": "بطاطس مع قطع بيبي بيف مدخن وصوص باربكيو وجبن",
+  "price": 100,
+  "sizes": [],
+  "popular": false
+ },
+ {
+  "id": "f-6",
+  "name": "فرايز سبيشيال",
+  "category": "fries",
+  "description": "بطاطس الكشك الخاصة المليئة بالصوصات واللحم المفروم",
+  "price": 130,
+  "sizes": [],
+  "popular": false
+ },
+ {
+  "id": "f-7",
+  "name": "سلامي فرايز",
+  "category": "fries",
+  "description": "بطاطس مقرمشة مع شرائح السلامي المحمصة وجبن الشيدر",
+  "price": 100,
+  "sizes": [],
+  "popular": false
+ },
+ {
+  "id": "cbx-1",
+  "name": "بوكس 2 قطعه",
+  "category": "crispy-box",
+  "description": "2 قطعه كرسبي + 250 جرام بطاطس + صوص جبنه + 1 قطعه كيزر",
+  "price": 180,
+  "sizes": [],
+  "popular": true
+ },
+ {
+  "id": "cbx-2",
+  "name": "بوكس 4 قطعه",
+  "category": "crispy-box",
+  "description": "4 قطعه كرسبي + 400 جرام بطاطس + 2 صوص جبنه + 2 قطعه كيزر",
+  "price": 320,
+  "sizes": [],
+  "popular": false
+ },
+ {
+  "id": "cbx-3",
+  "name": "بوكس 8 قطعه فاميلي",
+  "category": "crispy-box",
+  "description": "8 قطعه كرسبي + 750 جرام بطاطس + 4 صوص مشكل + 4 قطعه كيزر",
+  "price": 550,
+  "sizes": [],
+  "popular": false
+ },
+ {
+  "id": "ex-1",
+  "name": "إضافات صوص (صوص جبنه - رانش - كوكتيل - تيكساس)",
+  "category": "extras",
+  "description": "اختيارك من ألذ الصوصات الخاصة",
+  "price": 20,
+  "sizes": [],
+  "popular": false
+ },
+ {
+  "id": "ex-2",
+  "name": "إضافات كايزر (القطعه)",
+  "category": "extras",
+  "description": "قطعة خبز كيزر طازجة وطرية",
+  "price": 10,
+  "sizes": [],
+  "popular": false
+ }
+]
