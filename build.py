@@ -274,5 +274,12 @@ for k, v in T.items():
 left = [k for k in T if "{{%s}}" % k in doc]
 if left:
     raise SystemExit("unreplaced tokens: %s" % left)
+import hashlib
+
+def _v(path):
+    return hashlib.sha1(open(path, "rb").read()).hexdigest()[:10]
+
+doc = doc.replace('href="styles.css"', 'href="styles.css?v=%s"' % _v("/tmp/site/styles.css"))
+doc = doc.replace('src="app.js"', 'src="app.js?v=%s"' % _v("/tmp/site/app.js"))
 open("/tmp/site/index.html", "w", encoding="utf-8").write(doc)
 print("index.html", len(doc), "bytes;", total_items, "items;", len(groups), "groups")
