@@ -145,14 +145,20 @@
   }
   function showErr(msg, field) {
     if (nameEl) nameEl.parentNode.classList.remove('bad');
+    if (phoneEl) phoneEl.parentNode.classList.remove('bad');
     if (addrEl) addrEl.parentNode.classList.remove('bad');
     if (errEl) {
       if (msg) { errEl.textContent = msg; errEl.hidden = false; } else { errEl.textContent = ''; errEl.hidden = true; }
     }
     if (msg && field && field.parentNode) field.parentNode.classList.add('bad');
   }
+  function phoneOk(v) {
+    var d = String(v || '').replace(/[\s\u00a0\-()]/g, '');
+    return /^01\d{9}$/.test(d);
+  }
   function missing() {
     if (!form.name.trim()) return { msg: 'اكتب الاسم الأول عشان نعرف الطلب لمين', field: nameEl };
+    if (!phoneOk(form.phone)) return { msg: 'اكتب رقم تليفون صح — 11 رقم يبدأ بـ 01 — عشان المطعم يتواصل معاك', field: phoneEl };
     if (form.mode === 'delivery' && !form.addr.trim()) return { msg: 'اكتب العنوان بالتفصيل عشان التوصيل يوصل', field: addrEl };
     return null;
   }
@@ -173,7 +179,7 @@
     var t = totals();
     var out = ['طلب جديد من موقع الكشك', ''];
     out.push('الاسم: ' + (form.name.trim() || '—'));
-    if (form.phone.trim()) out.push('التليفون: ' + form.phone.trim());
+    out.push('التليفون: ' + form.phone.trim());
     if (form.mode === 'pickup') {
       out.push('الاستلام: استلام من الفرع');
     } else {
