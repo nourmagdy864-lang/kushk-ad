@@ -90,3 +90,47 @@
 
 
 })();
+
+/* ---------- motion: progress bar, hero parallax, category drift ---------- */
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var bar = document.getElementById('progress');
+  var hero = document.querySelector('.hero-media');
+  var ticking = false;
+  function frame() {
+    var y = window.scrollY || window.pageYOffset || 0;
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    if (bar) bar.style.width = (h > 0 ? Math.min(100, (y / h) * 100) : 0) + '%';
+    if (hero && !reduce) hero.style.transform = 'translate3d(0,' + (Math.min(y, 760) * 0.06).toFixed(1) + 'px,0)';
+    ticking = false;
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+
+  var cats = document.querySelector('.cats');
+  if (cats && !reduce) {
+    var paused = false, last = 0, dir = -1, stall = 0, resumeT = null;
+    function pause() { paused = true; if (resumeT) clearTimeout(resumeT); }
+    function resume() { if (resumeT) clearTimeout(resumeT); resumeT = setTimeout(function () { paused = false; }, 2600); }
+    cats.addEventListener('pointerenter', pause);
+    cats.addEventListener('pointerleave', resume);
+    cats.addEventListener('touchstart', pause, { passive: true });
+    cats.addEventListener('touchend', resume);
+    cats.addEventListener('focusin', pause);
+    cats.addEventListener('focusout', resume);
+    function tick(t) {
+      var max = cats.scrollWidth - cats.clientWidth;
+      if (!paused && last && max > 8) {
+        var dt = Math.min(64, t - last);
+        var before = cats.scrollLeft;
+        cats.scrollBy(dir * dt * 0.016, 0);
+        if (Math.abs(cats.scrollLeft - before) < 0.01) { stall++; if (stall > 2) { dir = -dir; stall = 0; } } else { stall = 0; }
+      }
+      last = t;
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+})();

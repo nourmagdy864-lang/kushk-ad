@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الكشك | حواوشي وبرجر وفرايز — اطلب على واتساب</title>
 <meta name="description" content="مطعم الكشك — حواوشي بلدي، برجر فراخ كرسبي، سماش بيف وفرايز. توصيل سريع يومياً من 12 الظهر لـ 3 الصبح. اطلب على واتساب {{PHONE_LOCAL}}.">
-<meta name="theme-color" content="#FAF8F4">
+<meta name="theme-color" content="#0B0A09">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_EG">
 <meta property="og:title" content="الكشك — طعم بيكمل مزاجك">
@@ -29,6 +29,8 @@
 <script type="application/ld+json">{{LD}}</script>
 </head>
 <body>
+<div class="bg-aura" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+<div class="scroll-progress" id="progress" aria-hidden="true"></div>
 
 <header class="site-header">
   <div class="container nav">
@@ -137,7 +139,7 @@
           <div class="band-items">
             <div class="band-item"><span class="bi-icon">{{ICON_TRUCK}}</span><div><b>توصيل سريع</b><span>أوردرك يوصلك سخن</span></div></div>
             <div class="band-item"><span class="bi-icon">{{ICON_CLOCK}}</span><div><b>12 الظهر — 3 الصبح</b><span>طول أيام الأسبوع</span></div></div>
-            <div class="band-item"><span class="bi-icon">{{ICON_PHONE}}</span><div><b>{{PHONE_HTML}}</b><span>واتساب واتصال</span></div></div>
+            <div class="band-item"><span class="bi-icon">{{ICON_PHONE}}</span><div><b>{{PHONE_HTML}}</b><span>واتساب للطلب</span></div></div>
             <div class="band-item"><span class="bi-icon">{{ICON_FLAME}}</span><div><b>يتعمل على الطلب</b><span>مش بيتحضر قبلها</span></div></div>
           </div>
         </div>
@@ -158,7 +160,7 @@
     </div>
   </section>
 
-  <section class="section pt-0" id="menu" style="background:#fff;padding-top:56px">
+  <section class="section pt-0" id="menu" style="padding-top:56px">
     <div class="container">
       <div class="section-head">
         <div>
@@ -185,7 +187,7 @@
           </div>
           <div class="cta-actions">
             <a class="btn btn-light" href="{{WA_MENU}}" target="_blank" rel="noopener">{{ICON_WA}} اطلب على واتساب</a>
-            <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.35)" href="tel:{{PHONE_INTL}}">{{ICON_PHONE}} اتصل بينا</a>
+            <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.35)" href="tel:{{CALL_INTL}}">{{ICON_PHONE}} اتصل بينا</a>
           </div>
         </div>
       </div>
@@ -214,7 +216,7 @@
       <div class="foot-col">
         <h5>الطلبات</h5>
         <a href="{{WA_MENU}}" target="_blank" rel="noopener">واتساب: {{PHONE_HTML}}</a>
-        <a href="tel:{{PHONE_INTL}}">اتصال: {{PHONE_HTML}}</a>
+        <a href="tel:{{CALL_INTL}}">اتصال: {{CALL_HTML}}</a>
         <p>يومياً 12:00 ظهراً — 3:00 صباحاً</p>
       </div>
       <div class="foot-col">
@@ -234,7 +236,7 @@
 
 <div class="orderbar">
   <a class="btn btn-primary" href="{{WA_MENU}}" target="_blank" rel="noopener">{{ICON_WA}} اطلب على واتساب</a>
-  <a class="btn btn-ghost" href="tel:{{PHONE_INTL}}" aria-label="اتصل بينا">{{ICON_PHONE}}</a>
+  <a class="btn btn-ghost" href="tel:{{CALL_INTL}}" aria-label="اتصل بينا">{{ICON_PHONE}}</a>
 </div>
 
 <script src="app.js" defer></script>
