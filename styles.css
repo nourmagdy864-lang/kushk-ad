@@ -463,3 +463,11 @@ header,main,footer{position:relative;z-index:1}
 .cat-label{font-size:48px;line-height:1.2}
 .cat-count{font-size:28px}
 @media (min-width:900px){.cats{padding-inline:0;scroll-padding-inline:0}}
+
+/* ---------- Zorg Media credit (quiet, end of page) ---------- */
+.zorg-credit{margin-top:22px;padding-top:20px;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:center}
+.zorg-credit a{display:inline-flex;align-items:center;gap:18px;text-decoration:none;color:rgba(247,244,239,.66);font-size:26px;font-weight:700;line-height:1;transition:color .2s}
+.zorg-credit a:hover{color:#fff}
+.zorg-credit img{display:block;width:190px;height:auto;opacity:.92;transition:opacity .2s}
+.zorg-credit a:hover img{opacity:1}
+.zorg-credit b{color:#fff;font-weight:900;letter-spacing:.02em}
