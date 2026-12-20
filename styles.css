@@ -455,15 +455,6 @@ header,main,footer{position:relative;z-index:1}
 .nav-links a{white-space:nowrap}
 @media (min-width:1001px){.nav-links{font-size:28px;gap:18px}.nav-actions{gap:14px}.cart-btn{padding:0 30px}}
 
-/* ---------- category slider: cards as the main event (phone-first) ---------- */
-.cats{gap:26px;padding:16px 20px 36px;scroll-padding-inline:20px;scroll-snap-type:x mandatory}
-.cat{width:720px;padding:42px 36px 40px;border-radius:34px;gap:22px;scroll-snap-align:start;scroll-snap-stop:always}
-.cat .cat-icon{width:220px;height:220px;box-shadow:0 18px 44px rgba(0,0,0,.5)}
-.cat .cat-icon svg{width:104px;height:104px;stroke-width:1.5}
-.cat-label{font-size:48px;line-height:1.2}
-.cat-count{font-size:28px}
-@media (min-width:900px){.cats{padding-inline:0;scroll-padding-inline:0}}
-
 /* ---------- Zorg Media credit (quiet, end of page) ---------- */
 .zorg-credit{margin-top:22px;padding-top:20px;border-top:1px solid rgba(255,255,255,.07);display:flex;justify-content:center}
 .zorg-credit a{display:inline-flex;align-items:center;gap:18px;text-decoration:none;color:rgba(247,244,239,.66);font-size:26px;font-weight:700;line-height:1;transition:color .2s}
@@ -471,3 +462,37 @@ header,main,footer{position:relative;z-index:1}
 .zorg-credit img{display:block;width:190px;height:auto;opacity:.92;transition:opacity .2s}
 .zorg-credit a:hover img{opacity:1}
 .zorg-credit b{color:#fff;font-weight:900;letter-spacing:.02em}
+
+/* ---------- cart page sizing (phone-first) ---------- */
+.cart-head{padding:26px 28px}
+.cart-head h3{font-size:40px}
+.cart-close{width:84px;height:84px;border-radius:20px}
+.cart-close svg{width:34px;height:34px}
+.cart-scroll .cart-lines{padding:16px 28px 4px}
+.cart-empty{font-size:28px}
+.cart-line{padding:26px 2px;gap:10px 22px}
+.cart-line-name{font-size:38px}
+.cart-line-size{font-size:25px;margin-top:8px}
+.cart-line-price{font-size:40px}
+.cart-line-unit{font-size:22px}
+.cart-qty{gap:14px;margin-top:16px}
+.cart-qty button{width:82px;height:82px;font-size:38px;border-radius:18px}
+.cart-qty span{font-size:32px;min-width:52px}
+.cart-remove{font-size:25px;padding:14px 26px;margin-top:16px;border-radius:14px}
+.cart-check{margin:20px 26px 26px;padding:26px 24px 10px;border:1px solid var(--line);border-radius:26px;background:rgba(255,255,255,.03)}
+.cc-title{font-size:34px;margin:0 0 20px}
+.cc-field{margin-bottom:20px}
+.cc-field label,.cc-label{font-size:28px;margin-bottom:12px}
+.cc-field em{font-size:28px}
+.cc-field i{font-size:23px}
+.cc-field input,.cc-field textarea{font-size:36px;padding:24px 26px;border-radius:20px}
+.cc-field textarea{min-height:132px}
+.cc-switch{gap:14px}
+.cc-opt{min-height:96px;font-size:30px;border-radius:20px}
+.cc-err{font-size:27px;padding:18px 22px;line-height:1.5}
+.cart-foot{padding:22px 26px calc(22px + env(safe-area-inset-bottom))}
+.cart-total{font-size:32px;margin-bottom:18px}
+.cart-total b{font-size:52px}
+.cart-foot .btn{font-size:32px;min-height:112px;padding:0 26px;gap:14px}
+.cart-foot .btn svg{width:38px;height:38px}
+.cart-clear{font-size:24px;padding:14px 0;margin-top:8px}
